@@ -1,4 +1,5 @@
 #include <stdlib.h>
+#include <stdio.h>
 #include "cartas.h"
 
 struct Carta{
@@ -73,5 +74,28 @@ int carta_pode_ir_fundacao (const Carta *c, const Carta *topo){
     else return 0;
 }
 
+int carta_para_texto(const Carta *c, char *buffer, size_t tam){ //se retorna -1 é pois deu erro, se retorna 0 deu certo
+    static const char *nomes_valor[] = {"", "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"};
 
+    char letra_nipe;
+
+    if(c == NULL || buffer == NULL || tam < 4) return -1;
+
+    if(!(c->virada_para_cima)){
+            snprintf(buffer, tam, "[?]");
+            return 0;
+    }
+
+    switch (c->naipe){
+        case NAIPE_PAUS: letra_nipe = 'P'; break;
+        case NAIPE_COPAS: letra_nipe = 'C'; break;
+        case NAIPE_ESPADAS: letra_nipe = 'E'; break;
+        case NAIPE_OUROS: letra_nipe = 'O'; break;
+        default:         return -1;
+    }
+
+
+    snprintf(buffer, tam, "%s%c", nomes_valor[c->valor], letra_nipe);
+    return 0;
+}
 
