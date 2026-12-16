@@ -58,5 +58,20 @@ void carta_virar(Carta *c){
     c->virada_para_cima = (c->virada_para_cima + 1)%2; //inverte o estado da carta (0 vira 1 e 1 vira 0)
 }
 
+int carta_pode_ir_sobre(const Carta *c, const Carta *base){
+    if(base == NULL && c->valor == 13) return 1; //um monte vazio so pode ser começado por um K (13)
+    else if (base == NULL) return 0;
+    else if(carta_obter_cor(base) != carta_obter_cor(c) && base->valor == c->valor+1) return 1; //cor diferente e a carta a ser inserida é 1 menor que a base
+    else return 0;
+}
+
+
+int carta_pode_ir_fundacao (const Carta *c, const Carta *topo){
+    if(topo == NULL && c->valor == 1) return 1; //fundaçao vazia e a carta é um Ás
+    else if(topo == NULL) return 0;
+    else if(c->naipe == topo->naipe && c->valor == topo->valor+1) return 1; //mesmo naipe e a carta que iremos inserir é a proxima na sequencia
+    else return 0;
+}
+
 
 
