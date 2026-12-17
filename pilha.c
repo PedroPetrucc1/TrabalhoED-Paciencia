@@ -43,7 +43,7 @@ int pilha_empilhar(Pilha *p, Carta *c){
 }
 
 int pilha_vazia(const Pilha *p){
-    if(p->tamanho == 0 || p == NULL) return 1;
+    if( p == NULL || p->tamanho == 0) return 1;
     else return 0;
 }
 
@@ -54,4 +54,25 @@ Carta *pilha_desempilhar(Pilha *p){
     Carta *topo = p->dado[p->tamanho - 1];
     p->tamanho--; //agora o topo é dado[tamanho]
     return topo;
+}
+
+void pilha_destruir(Pilha *p){
+    if(p == NULL) return;
+    Carta *c;
+    while((c = pilha_desempilhar(p)) != NULL) carta_destruir(c);
+
+    free(p->dado);
+    free(p);
+}
+
+Carta *pilha_topo(const Pilha *p){
+    if(p == NULL || pilha_vazia(p)) return NULL;
+    
+    return p->dado[p->tamanho - 1];
+}
+
+int pilha_tamanho(const Pilha *p){
+    if(p == NULL) return -1;
+    
+    return p->tamanho;
 }
