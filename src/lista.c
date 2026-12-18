@@ -99,3 +99,43 @@ Carta *lista_remover_fim(Lista *l){
     return valor;
 }
 
+Carta *lista_primeiro(const Lista *l){
+    if(l == NULL || lista_vazia(l)) return NULL;
+    
+    return l->sentinela->proximo->carta;
+}
+
+Carta *lista_ultimo(const Lista *l){
+    if(l == NULL || lista_vazia(l)) return NULL;
+
+    return l->sentinela->anterior->carta;
+}
+
+int lista_tamanho(const Lista *l){
+    if(l == NULL) return -1;
+
+    return l->tamanho;
+}
+
+Carta *lista_obter(const Lista *l, int pos){ //lista indexada em 0
+    if(l == NULL || lista_tamanho(l) <= pos || pos < 0) return NULL;
+
+    No *atual = l->sentinela->proximo;
+    while(pos--) atual = atual->proximo;
+
+    return atual->carta;
+}
+
+void lista_destruir(Lista *l){
+    if(l == NULL) return;
+
+    No *atual = l->sentinela->proximo, *temp;
+    while(atual != l->sentinela){
+        temp = atual->proximo;
+        carta_destruir(atual->carta);
+        free(atual);
+        atual = temp;
+    }
+    free(l->sentinela);
+    free(l);
+}

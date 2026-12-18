@@ -22,8 +22,9 @@ Carta *lista_primeiro(const Lista *l); // retorna a primeira Carta da lista
 Carta *lista_ultimo(const Lista *l); // retorna a ultima Carta da lista
 
 Carta *lista_obter(const Lista *l, int pos); // retorna a carta que esta na posição desejada, retorna NULL se nao houver carta nesse posicao ou se a lista for NULL
+//lista indexada em 1
 
-int lista_tamanho(const Lista *l); //retorna o tamanho da lista
+int lista_tamanho(const Lista *l); //retorna o tamanho da lista, retorna -1 se a lista for NULL
 
 int lista_vazia(const Lista *l); // retorna 1 se for vazia, 0 caso contrario
 
