@@ -89,3 +89,37 @@ Jogo *jogo_criar(void){
 
     return j;
 }
+
+int jogo_tamanho_monte(const Jogo *j){
+    if(j == NULL) return -1;
+
+    return pilha_tamanho(j->monte);
+}
+
+Carta *jogo_topo_descarte(const Jogo *j){
+    if(j == NULL) return NULL;
+
+    return pilha_topo(j->descarte);
+}
+
+Carta *jogo_topo_fundacao(const Jogo *j, Naipe naipe){
+    if(j == NULL || (int)naipe < NAIPE_PAUS || (int)naipe > NAIPE_OUROS) return NULL;
+
+    return pilha_topo(j->fundacao[naipe]);
+}
+
+int jogo_tamanho_coluna(const Jogo *j, int coluna){
+    if(j == NULL || coluna < 0 || coluna >= JOGO_NUM_COLUNAS) return -1;
+
+    return lista_tamanho(j->coluna[coluna]);
+}
+
+Carta *jogo_carta_coluna(const Jogo *j, int coluna, int pos){
+    if(j == NULL || coluna < 0 || coluna >= JOGO_NUM_COLUNAS) return NULL;
+
+    return lista_obter(j->coluna[coluna], pos);
+}
+
+
+
+
