@@ -120,6 +120,41 @@ Carta *jogo_carta_coluna(const Jogo *j, int coluna, int pos){
     return lista_obter(j->coluna[coluna], pos);
 }
 
+//devolve o descarte para o monte
+int reciclar_descarte(Jogo *j){
+    Carta *c;
 
+    while(!pilha_vazia(j->descarte)){
+        c = pilha_desempilhar(j->descarte);
+        carta_virar(c); //no monte as cartas ficam pra baixo
+        if(!pilha_empilhar(j->monte, c)){
+            carta_virar(c);
+            pilha_empilhar(j->descarte, c);
+            return 0;
+        }
+
+    }
+
+    return 1;
+}
+
+int jogo_comprar(Jogo *j){
+    if(j == NULL) return 0;
+
+    if(pilha_vazia(j->monte)){
+        if(pilha_vazia(j->descarte)) return 0;
+        if(!reciclar_descarte(j)) return 0;
+    }
+
+    Carta *c = pilha_desempilhar(j->monte);
+    carta_virar(c);
+    if(!pilha_empilhar(j->descarte, c)){
+        carta_virar(c);
+        pilha_empilhar(j->monte, c);
+        return 0;
+    }
+
+    return 1;
+}
 
 

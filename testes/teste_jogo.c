@@ -34,6 +34,17 @@ int main(void){
     printf("monte de jogo NULL: %d\n", jogo_tamanho_monte(NULL));              // -1
     printf("descarte de jogo NULL: %p\n", (void *)jogo_topo_descarte(NULL));   // NULL
 
+    printf("comprar: %d\n", jogo_comprar(j));                                // 1
+    printf("monte: %d\n", jogo_tamanho_monte(j));                            // 23
+    printf("descarte virada para cima: %d\n", carta_pra_cima(jogo_topo_descarte(j))); // 1
+
+    for(int n = 1; n < 24; n++) jogo_comprar(j);                             // esvazia o monte
+    printf("monte: %d\n", jogo_tamanho_monte(j));                            // 0
+
+    printf("comprar apos reciclar: %d\n", jogo_comprar(j));                  // 1
+    printf("monte: %d\n", jogo_tamanho_monte(j));                            // 23
+
+    
     jogo_destruir(j);
     jogo_destruir(NULL);
     return 0;
