@@ -1,0 +1,91 @@
+#include <stdlib.h>
+#include "jogo.h"
+#include "pilha.h"
+#include "lista.h"
+
+#define NUM_NAIPES 4
+#define NUM_VALORES 13
+#define NUM_CARTAS 52
+
+struct Jogo{
+    Pilha *monte;
+    Pilha *descarte;
+    Pilha *fundacao[NUM_NAIPES];       // indexada pelo naipe
+    Lista *coluna[JOGO_NUM_COLUNAS];   // posicao 0 = carta mais ao fundo
+};
+
+void jogo_destruir(Jogo *j){
+    if(j == NULL) return;
+
+    pilha_destruir(j->monte);
+    pilha_destruir(j->descarte);
+
+    for(int i=0; i < NUM_NAIPES; i++) pilha_destruir(j->fundacao[i]);
+    for(int i=0; i < JOGO_NUM_COLUNAS; i++) lista_destruir(j->coluna[i]);
+    free(j);
+}
+
+Jogo *jogo_criar(void){
+    Carta *baralho[NUM_CARTAS], *tmp;
+    Jogo *j;
+
+    for(int i=0; i < NUM_CARTAS;i++) baralho[i] = NULL;
+
+    j = malloc(sizeof(Jogo));
+    if(j == NULL) return NULL;
+
+    j->monte = NULL;
+    j->descarte = NULL;
+    for(int i = 0; i < NUM_NAIPES; i++) j->fundacao[i] = NULL;
+    for(int i = 0; i < JOGO_NUM_COLUNAS; i++) j->coluna[i] = NULL;
+
+    j->monte = pilha_criar();
+    j->descarte = pilha_criar();
+    if(j->monte == NULL || j->descarte == NULL) return NULL;
+
+    for(int i = 0; i < NUM_NAIPES; i++){
+        j->fundacao[i] = pilha_criar();
+        if(j->fundacao[i] == NULL) return NULL;
+    }
+    for(int i = 0; i < JOGO_NUM_COLUNAS; i++){
+        j->coluna[i] = lista_criar();
+        if(j->coluna[i] == NULL) return NULL;
+    }
+
+    //cria as 52 cartas, todas viradas para baixo
+    int idx = 0;
+    for(int k = NAIPE_PAUS; k <= NAIPE_OUROS;k++){
+        for(int w = 1; w <= NUM_VALORES;w++){
+            baralho[idx] = criar_carta((Naipe)k, w);
+            if(baralho[idx] == NULL) return NULL;
+            idx++;
+        }
+    }
+
+    //embaralha todas as cartas com a funcao rand() (aleatorização)
+    for(int i=NUM_CARTAS-1; i > 0; i--){
+        int k = rand()%(i+1);
+        tmp = baralho[i];
+        baralho[i] = baralho[k];
+        baralho[k] = tmp;
+    }
+
+    idx = 0;
+    //distribuição: a coluna i recebe i+1 cartas e so a ultima virada pra cima
+    for(int i=0; i < JOGO_NUM_COLUNAS;i++){
+        for(int k=0; k <= i; k++){
+            if(k == i) carta_virar(baralho[idx]);
+            if(!lista_inserir_fim(j->coluna[i], baralho[idx])) return NULL;
+            baralho[idx] = NULL; //carta pertence a lista agora
+            idx++;
+        }
+    }
+
+    //as 24 cartas restante formam o monte
+    for(; idx < NUM_CARTAS; idx++){
+        if(!pilha_empilhar(j->monte, baralho[idx])) return NULL;
+        baralho[idx] = NULL; // carta pertence ao monte agora
+    }
+
+    return j;
+}
