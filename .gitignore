@@ -53,3 +53,9 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# Executaveis do projeto
+paciencia
+teste_pilha
+teste_lista
+teste_jogo
