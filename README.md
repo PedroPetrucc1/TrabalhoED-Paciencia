@@ -39,7 +39,7 @@ Há um monte inicialmente com 24 cartas que podem ser viradas para cima uma por 
 C representa o naipe Copas\
 O representa o naipe Ouros\
 E representa o naipe Espadas\
-P representa o naipe Paus\
+P representa o naipe Paus
 
 C e O são vermelhos e E e P sao pretos
 
