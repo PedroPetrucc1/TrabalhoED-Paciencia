@@ -36,10 +36,10 @@ Há um monte inicialmente com 24 cartas que podem ser viradas para cima uma por 
 | `m O D Q` | move Q cartas da coluna O para a coluna D |
 | `q`       | sair                                      |
 
-C representa o naipe Copas
-O representa o naipe Ouros
-E representa o naipe Espadas
-P representa o naipe Paus
+C representa o naipe Copas\
+O representa o naipe Ouros\
+E representa o naipe Espadas\
+P representa o naipe Paus\
 
 C e O são vermelhos e E e P sao pretos
 
