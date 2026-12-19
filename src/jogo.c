@@ -147,6 +147,7 @@ int jogo_comprar(Jogo *j){
     }
 
     Carta *c = pilha_desempilhar(j->monte);
+    if(c == NULL) return 0;
     carta_virar(c);
     if(!pilha_empilhar(j->descarte, c)){
         carta_virar(c);
@@ -158,3 +159,97 @@ int jogo_comprar(Jogo *j){
 }
 
 
+int jogo_descarte_para_coluna(Jogo *j, int coluna){
+    if(j == NULL || coluna < 0 || coluna >= JOGO_NUM_COLUNAS) return 0;
+
+    Carta *c = pilha_topo(j->descarte);
+    if(c == NULL) return 0;
+
+    if(!carta_pode_ir_sobre(c, lista_ultimo(j->coluna[coluna]))) return 0;
+
+    if(!lista_inserir_fim(j->coluna[coluna], c)) return 0;
+    pilha_desempilhar(j->descarte);
+
+    return 1;
+}
+
+int jogo_descarte_para_fundacao(Jogo *j){
+    if(j == NULL) return 0;
+
+    Carta *c = pilha_topo(j->descarte);
+    if(c == NULL) return 0;
+
+    Naipe naipe = carta_obter_naipe(c);
+    if(!carta_pode_ir_fundacao(c, pilha_topo(j->fundacao[naipe]))) return 0;
+
+    if(!pilha_empilhar(j->fundacao[naipe], c)) return 0;
+    pilha_desempilhar(j->descarte);
+
+    return 1;
+}
+
+int jogo_coluna_para_fundacao(Jogo *j, int coluna){
+    if(j == NULL || coluna < 0 || coluna >= JOGO_NUM_COLUNAS) return 0;
+
+    Carta *c = lista_ultimo(j->coluna[coluna]);
+    if(c == NULL || !carta_pra_cima(c)) return 0;
+
+    Naipe naipe = carta_obter_naipe(c);
+    if(!carta_pode_ir_fundacao(c, pilha_topo(j->fundacao[naipe]))) return 0;
+
+    if(!pilha_empilhar(j->fundacao[naipe], c)) return 0;
+    lista_remover_fim(j->coluna[coluna]);
+
+    Carta *c2 = lista_ultimo(j->coluna[coluna]);
+    if(c2 != NULL && !carta_pra_cima(c2)) carta_virar(c2);
+
+    return 1;
+}
+
+
+int jogo_mover_colunas(Jogo *j, int origem, int destino, int qtd){
+    if(j == NULL || origem == destino || origem < 0 || destino < 0 || origem >= JOGO_NUM_COLUNAS || destino >= JOGO_NUM_COLUNAS) return 0;
+
+    int tam = lista_tamanho(j->coluna[origem]);
+    if(qtd < 1 || qtd > tam) return 0;
+    int inicio = tam - qtd;
+
+    Carta *c;
+    //as cartas precisam estar viradas pra cima e formar uma sequencia valida
+    for(int i=inicio; i < tam; i++){
+        c = lista_obter(j->coluna[origem], i);
+        if(!carta_pra_cima(c)) return 0;
+        if(i > inicio && !carta_pode_ir_sobre(c, lista_obter(j->coluna[origem], i-1))) return 0;
+    }
+
+    //a primeira precisa poder ir sobre a ultima, ou ser rei se for vazio
+    if(!carta_pode_ir_sobre(lista_obter(j->coluna[origem], inicio), lista_ultimo(j->coluna[destino]))) return 0;
+
+    // copia para o destino na mesma ordem
+    for(int i=0; i < qtd; i++){
+        c = lista_obter(j->coluna[origem], inicio+i);
+        if(!lista_inserir_fim(j->coluna[destino], c)){
+            //se uma insercao falhar desfaz tudo
+            while(i--) lista_remover_fim(j->coluna[destino]);
+            return 0;
+        }
+    }
+
+    //tirar da origem, como as cartas sao do destino nao destroi nada
+    for(int i=0; i < qtd; i++) lista_remover_fim(j->coluna[origem]);
+    
+    Carta *c2 = lista_ultimo(j->coluna[origem]);
+    if(c2 != NULL && !carta_pra_cima(c2)) carta_virar(c2);
+
+    return 1;
+}
+
+int jogo_venceu(const Jogo *j){
+    if(j == NULL) return 0;
+
+    for(int i=0; i < NUM_NAIPES; i++){
+        if(pilha_tamanho(j->fundacao[i]) != NUM_VALORES) return 0;
+    }
+
+    return 1;
+}
