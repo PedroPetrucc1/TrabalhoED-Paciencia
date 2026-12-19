@@ -4,10 +4,10 @@ Projeto de Estruturas de Dados: um jogo de paciência no terminal que usa duas e
 
 # Integrantes
 
-Alysson Artur Bezerra de Melo - RA: 859620
-Arthur Secario Lages - RA: 832270
-Eric Yamaguti Teranisi - RA: 858907
-Pedro Petrucci Ferreira - RA: 859615
+Alysson Artur Bezerra de Melo - RA: 859620\
+Arthur Secario Lages - RA: 832270\
+Eric Yamaguti Teranisi - RA: 858907\
+Pedro Petrucci Ferreira - RA: 859615\
 
 
 # Como compilar e executar
