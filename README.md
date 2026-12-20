@@ -53,6 +53,10 @@ Carta virada para baixo é representado por '[?]'
 - `src/main.c`: interface de terminal, usa só a API pública.
 - `testes/`: programa de teste de cada módulo.
 
+A documentação da API é gerada com o Doxygen a partir dos comentários dos arquivos `.h` de `src/`.
+
+- Para ver: baixe o projeto (Code > Download ZIP) e abra `docs/html/index.html` no navegador
+- Para gerar de novo (requer `doxygen`): `doxygen Doxyfile`
 
 # Histórico de desenvolvimento
 
