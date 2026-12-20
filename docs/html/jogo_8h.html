@@ -1,0 +1,555 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Paciencia: Referência do Arquivo src/jogo.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Paciencia
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('jogo_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência do Arquivo jogo.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>TAD <a class="el" href="structJogo.html">Jogo</a>: estado e regras de uma partida de Paciência (Klondike).  
+<a href="#details">Mais...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="cartas_8h_source.html">cartas.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Gráfico de dependência de inclusões para jogo.h:</div>
+<div class="dyncontent">
+<div class="center"><img src="jogo_8h__incl.png" border="0" usemap="#asrc_2jogo_8h" loading="lazy" alt=""/></div>
+</div>
+</div>
+<p><a href="jogo_8h_source.html">Ir para o código-fonte desse arquivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Definições e Macros</h2></td></tr>
+<tr class="memitem:af636e59039dee8ede0b88ccb3500c9ee" id="r_af636e59039dee8ede0b88ccb3500c9ee"><td class="memItemLeft" align="right" valign="top"><a id="af636e59039dee8ede0b88ccb3500c9ee" name="af636e59039dee8ede0b88ccb3500c9ee"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><b>JOGO_NUM_COLUNAS</b>&#160;&#160;&#160;7</td></tr>
+<tr class="memdesc:af636e59039dee8ede0b88ccb3500c9ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Número de colunas do tabuleiro. <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Definições de Tipos</h2></td></tr>
+<tr class="memitem:a49d06ef16b0202ad2e5e8bc8729c4e5b" id="r_a49d06ef16b0202ad2e5e8bc8729c4e5b"><td class="memItemLeft" align="right" valign="top"><a id="a49d06ef16b0202ad2e5e8bc8729c4e5b" name="a49d06ef16b0202ad2e5e8bc8729c4e5b"></a>
+typedef struct Jogo&#160;</td><td class="memItemRight" valign="bottom"><b>Jogo</b></td></tr>
+<tr class="memdesc:a49d06ef16b0202ad2e5e8bc8729c4e5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tipo opaco que representa uma partida. <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:a3afc009dc2d66c971f1ec5e39eb620c2" id="r_a3afc009dc2d66c971f1ec5e39eb620c2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structJogo.html">Jogo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3afc009dc2d66c971f1ec5e39eb620c2">jogo_criar</a> (void)</td></tr>
+<tr class="memdesc:a3afc009dc2d66c971f1ec5e39eb620c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cria uma partida: cria as 52 cartas, embaralha e distribui.  <br /></td></tr>
+<tr class="memitem:a40fd65121e7f6e00e6c4403a751fed86" id="r_a40fd65121e7f6e00e6c4403a751fed86"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a40fd65121e7f6e00e6c4403a751fed86">jogo_destruir</a> (<a class="el" href="structJogo.html">Jogo</a> *j)</td></tr>
+<tr class="memdesc:a40fd65121e7f6e00e6c4403a751fed86"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destrói o jogo e todas as cartas que ainda estiverem nele.  <br /></td></tr>
+<tr class="memitem:a3d2c9f2cca2447c075f82169b0821cee" id="r_a3d2c9f2cca2447c075f82169b0821cee"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3d2c9f2cca2447c075f82169b0821cee">jogo_comprar</a> (<a class="el" href="structJogo.html">Jogo</a> *j)</td></tr>
+<tr class="memdesc:a3d2c9f2cca2447c075f82169b0821cee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compra uma carta do monte para o descarte, virada para cima.  <br /></td></tr>
+<tr class="memitem:a1f1897883446bbe948d904f240980de2" id="r_a1f1897883446bbe948d904f240980de2"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1f1897883446bbe948d904f240980de2">jogo_descarte_para_coluna</a> (<a class="el" href="structJogo.html">Jogo</a> *j, int coluna)</td></tr>
+<tr class="memdesc:a1f1897883446bbe948d904f240980de2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move o topo do descarte para o fim de uma coluna.  <br /></td></tr>
+<tr class="memitem:a8e15bc80acdd3ac0dd9fa1e4a6484150" id="r_a8e15bc80acdd3ac0dd9fa1e4a6484150"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e15bc80acdd3ac0dd9fa1e4a6484150">jogo_descarte_para_fundacao</a> (<a class="el" href="structJogo.html">Jogo</a> *j)</td></tr>
+<tr class="memdesc:a8e15bc80acdd3ac0dd9fa1e4a6484150"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move o topo do descarte para a fundação do seu naipe.  <br /></td></tr>
+<tr class="memitem:ad0e18859bb1fe32ad5ac346f50c8485e" id="r_ad0e18859bb1fe32ad5ac346f50c8485e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0e18859bb1fe32ad5ac346f50c8485e">jogo_coluna_para_fundacao</a> (<a class="el" href="structJogo.html">Jogo</a> *j, int coluna)</td></tr>
+<tr class="memdesc:ad0e18859bb1fe32ad5ac346f50c8485e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move a última carta de uma coluna para a fundação do seu naipe.  <br /></td></tr>
+<tr class="memitem:a92612e60ab93d9b309f83d0333416abd" id="r_a92612e60ab93d9b309f83d0333416abd"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a92612e60ab93d9b309f83d0333416abd">jogo_mover_colunas</a> (<a class="el" href="structJogo.html">Jogo</a> *j, int origem, int destino, int qtd)</td></tr>
+<tr class="memdesc:a92612e60ab93d9b309f83d0333416abd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move as últimas qtd cartas de uma coluna para o fim de outra.  <br /></td></tr>
+<tr class="memitem:ac58d27d2f044ccef47908da97fc82da4" id="r_ac58d27d2f044ccef47908da97fc82da4"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac58d27d2f044ccef47908da97fc82da4">jogo_venceu</a> (const <a class="el" href="structJogo.html">Jogo</a> *j)</td></tr>
+<tr class="memdesc:ac58d27d2f044ccef47908da97fc82da4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Informa se a partida foi vencida, ou seja, as quatro fundações completas.  <br /></td></tr>
+<tr class="memitem:a6c71e4911205d014980708f4d525ac6b" id="r_a6c71e4911205d014980708f4d525ac6b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6c71e4911205d014980708f4d525ac6b">jogo_tamanho_monte</a> (const <a class="el" href="structJogo.html">Jogo</a> *j)</td></tr>
+<tr class="memdesc:a6c71e4911205d014980708f4d525ac6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Informa a quantidade de cartas no monte.  <br /></td></tr>
+<tr class="memitem:a5c5221654ce4bdbf786a03e4e52cdf1f" id="r_a5c5221654ce4bdbf786a03e4e52cdf1f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structCarta.html">Carta</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5c5221654ce4bdbf786a03e4e52cdf1f">jogo_topo_descarte</a> (const <a class="el" href="structJogo.html">Jogo</a> *j)</td></tr>
+<tr class="memdesc:a5c5221654ce4bdbf786a03e4e52cdf1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consulta a carta do topo do descarte.  <br /></td></tr>
+<tr class="memitem:aa14238c9fb7d7410202aaa9c6e6d1a56" id="r_aa14238c9fb7d7410202aaa9c6e6d1a56"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structCarta.html">Carta</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa14238c9fb7d7410202aaa9c6e6d1a56">jogo_topo_fundacao</a> (const <a class="el" href="structJogo.html">Jogo</a> *j, <a class="el" href="cartas_8h.html#a416cd68416a50534b9482b823c2a1306">Naipe</a> naipe)</td></tr>
+<tr class="memdesc:aa14238c9fb7d7410202aaa9c6e6d1a56"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consulta a carta do topo da fundação de um naipe.  <br /></td></tr>
+<tr class="memitem:a706d0cddc2e95a799b1f8db7bf520444" id="r_a706d0cddc2e95a799b1f8db7bf520444"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a706d0cddc2e95a799b1f8db7bf520444">jogo_tamanho_coluna</a> (const <a class="el" href="structJogo.html">Jogo</a> *j, int coluna)</td></tr>
+<tr class="memdesc:a706d0cddc2e95a799b1f8db7bf520444"><td class="mdescLeft">&#160;</td><td class="mdescRight">Informa a quantidade de cartas de uma coluna.  <br /></td></tr>
+<tr class="memitem:a05dd4fc285f4dd1d95cb313e4529d266" id="r_a05dd4fc285f4dd1d95cb313e4529d266"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structCarta.html">Carta</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a05dd4fc285f4dd1d95cb313e4529d266">jogo_carta_coluna</a> (const <a class="el" href="structJogo.html">Jogo</a> *j, int coluna, int pos)</td></tr>
+<tr class="memdesc:a05dd4fc285f4dd1d95cb313e4529d266"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consulta a carta de uma posição de uma coluna.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>TAD <a class="el" href="structJogo.html">Jogo</a>: estado e regras de uma partida de Paciência (Klondike). </p>
+<p>Compra de 1 carta, sem pontuação. O jogo é o dono das 52 cartas durante toda a partida: cada carta está sempre em um só lugar. O monte, o descarte e as fundações são pilhas, e as colunas são listas. A interface só enxerga o jogo por estas funções e nunca acessa as estruturas internas.</p>
+<p>As colunas são numeradas de 0 a JOGO_NUM_COLUNAS - 1. Dentro de uma coluna, a posição 0 é a carta mais ao fundo e a última é a que fica à mostra. Todo movimento inválido devolve 0 e não altera o jogo. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Funções</h2>
+<a id="a05dd4fc285f4dd1d95cb313e4529d266" name="a05dd4fc285f4dd1d95cb313e4529d266"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05dd4fc285f4dd1d95cb313e4529d266">&#9670;&#160;</a></span>jogo_carta_coluna()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structCarta.html">Carta</a> * jogo_carta_coluna </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structJogo.html">Jogo</a> *</td>          <td class="paramname"><span class="paramname"><em>j</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>coluna</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Consulta a carta de uma posição de uma coluna. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">j</td><td><a class="el" href="structJogo.html">Jogo</a>. </td></tr>
+    <tr><td class="paramname">coluna</td><td>Coluna, de 0 a JOGO_NUM_COLUNAS - 1. </td></tr>
+    <tr><td class="paramname">pos</td><td>Posição na coluna. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>A carta ou NULL se não for possível retornar a carta/ </dd></dl>
+
+</div>
+</div>
+<a id="ad0e18859bb1fe32ad5ac346f50c8485e" name="ad0e18859bb1fe32ad5ac346f50c8485e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0e18859bb1fe32ad5ac346f50c8485e">&#9670;&#160;</a></span>jogo_coluna_para_fundacao()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int jogo_coluna_para_fundacao </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structJogo.html">Jogo</a> *</td>          <td class="paramname"><span class="paramname"><em>j</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>coluna</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Move a última carta de uma coluna para a fundação do seu naipe. </p>
+<p>A carta precisa estar virada para cima. Depois do movimento, se a nova última carta da coluna estiver virada para baixo, ela é virada para cima.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">j</td><td><a class="el" href="structJogo.html">Jogo</a>. </td></tr>
+    <tr><td class="paramname">coluna</td><td>Coluna de origem, de 0 a JOGO_NUM_COLUNAS - 1. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 se o movimento foi feito, 0 se for inválido. </dd></dl>
+
+</div>
+</div>
+<a id="a3d2c9f2cca2447c075f82169b0821cee" name="a3d2c9f2cca2447c075f82169b0821cee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d2c9f2cca2447c075f82169b0821cee">&#9670;&#160;</a></span>jogo_comprar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int jogo_comprar </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structJogo.html">Jogo</a> *</td>          <td class="paramname"><span class="paramname"><em>j</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compra uma carta do monte para o descarte, virada para cima. </p>
+<p>Se o monte estiver vazio, o descarte volta para o monte (virado para baixo) e a compra é feita em seguida.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">j</td><td><a class="el" href="structJogo.html">Jogo</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 em caso de sucesso, 0 caso contrário. </dd></dl>
+
+</div>
+</div>
+<a id="a3afc009dc2d66c971f1ec5e39eb620c2" name="a3afc009dc2d66c971f1ec5e39eb620c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3afc009dc2d66c971f1ec5e39eb620c2">&#9670;&#160;</a></span>jogo_criar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structJogo.html">Jogo</a> * jogo_criar </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cria uma partida: cria as 52 cartas, embaralha e distribui. </p>
+<p>A coluna i recebe i + 1 cartas, só a última virada para cima. As 24 restantes formam o monte, viradas para baixo. O embaralhamento usa rand();</p>
+<dl class="section return"><dt>Retorna</dt><dd>A nova partida, ou NULL se alguma alocação de memória falhar. </dd></dl>
+
+</div>
+</div>
+<a id="a1f1897883446bbe948d904f240980de2" name="a1f1897883446bbe948d904f240980de2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f1897883446bbe948d904f240980de2">&#9670;&#160;</a></span>jogo_descarte_para_coluna()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int jogo_descarte_para_coluna </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structJogo.html">Jogo</a> *</td>          <td class="paramname"><span class="paramname"><em>j</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>coluna</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Move o topo do descarte para o fim de uma coluna. </p>
+<p>Vale a regra de carta_pode_ir_sobre(): cores alternadas e valor uma unidade menor, coluna vazia só aceita Rei.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">j</td><td><a class="el" href="structJogo.html">Jogo</a>. </td></tr>
+    <tr><td class="paramname">coluna</td><td>Coluna de destino, de 0 a JOGO_NUM_COLUNAS - 1. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 se o movimento foi feito, 0 se for inválido. </dd></dl>
+
+</div>
+</div>
+<a id="a8e15bc80acdd3ac0dd9fa1e4a6484150" name="a8e15bc80acdd3ac0dd9fa1e4a6484150"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e15bc80acdd3ac0dd9fa1e4a6484150">&#9670;&#160;</a></span>jogo_descarte_para_fundacao()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int jogo_descarte_para_fundacao </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structJogo.html">Jogo</a> *</td>          <td class="paramname"><span class="paramname"><em>j</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Move o topo do descarte para a fundação do seu naipe. </p>
+<p>Vale a regra de carta_pode_ir_fundacao(): começa pelo Ás e segue em ordem crescente, no mesmo naipe.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">j</td><td><a class="el" href="structJogo.html">Jogo</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 se o movimento foi feito, 0 se for inválido. </dd></dl>
+
+</div>
+</div>
+<a id="a40fd65121e7f6e00e6c4403a751fed86" name="a40fd65121e7f6e00e6c4403a751fed86"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40fd65121e7f6e00e6c4403a751fed86">&#9670;&#160;</a></span>jogo_destruir()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void jogo_destruir </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structJogo.html">Jogo</a> *</td>          <td class="paramname"><span class="paramname"><em>j</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Destrói o jogo e todas as cartas que ainda estiverem nele. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">j</td><td><a class="el" href="structJogo.html">Jogo</a> a destruir. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a92612e60ab93d9b309f83d0333416abd" name="a92612e60ab93d9b309f83d0333416abd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92612e60ab93d9b309f83d0333416abd">&#9670;&#160;</a></span>jogo_mover_colunas()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int jogo_mover_colunas </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structJogo.html">Jogo</a> *</td>          <td class="paramname"><span class="paramname"><em>j</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>origem</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>destino</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>qtd</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Move as últimas qtd cartas de uma coluna para o fim de outra. </p>
+<p>As qtd cartas precisam estar viradas para cima e formar uma sequência válida e a primeira delas precisa poder ir sobre a última carta do destino. A ordem das cartas é preservada. Depois do movimento, se a nova última carta da origem estiver virada para baixo, ela é virada para cima.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">j</td><td><a class="el" href="structJogo.html">Jogo</a>. </td></tr>
+    <tr><td class="paramname">origem</td><td>Coluna de origem. </td></tr>
+    <tr><td class="paramname">destino</td><td>Coluna de destino </td></tr>
+    <tr><td class="paramname">qtd</td><td>Quantidade de cartas a mover. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 se o movimento foi feito, 0 se for inválido. </dd></dl>
+
+</div>
+</div>
+<a id="a706d0cddc2e95a799b1f8db7bf520444" name="a706d0cddc2e95a799b1f8db7bf520444"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a706d0cddc2e95a799b1f8db7bf520444">&#9670;&#160;</a></span>jogo_tamanho_coluna()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int jogo_tamanho_coluna </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structJogo.html">Jogo</a> *</td>          <td class="paramname"><span class="paramname"><em>j</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>coluna</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Informa a quantidade de cartas de uma coluna. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">j</td><td><a class="el" href="structJogo.html">Jogo</a>. </td></tr>
+    <tr><td class="paramname">coluna</td><td>Coluna, de 0 a JOGO_NUM_COLUNAS - 1. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>O número de cartas, ou -1 caso falhe. </dd></dl>
+
+</div>
+</div>
+<a id="a6c71e4911205d014980708f4d525ac6b" name="a6c71e4911205d014980708f4d525ac6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c71e4911205d014980708f4d525ac6b">&#9670;&#160;</a></span>jogo_tamanho_monte()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int jogo_tamanho_monte </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structJogo.html">Jogo</a> *</td>          <td class="paramname"><span class="paramname"><em>j</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Informa a quantidade de cartas no monte. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">j</td><td><a class="el" href="structJogo.html">Jogo</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>O número de cartas, ou -1 se j for NULL. </dd></dl>
+
+</div>
+</div>
+<a id="a5c5221654ce4bdbf786a03e4e52cdf1f" name="a5c5221654ce4bdbf786a03e4e52cdf1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c5221654ce4bdbf786a03e4e52cdf1f">&#9670;&#160;</a></span>jogo_topo_descarte()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structCarta.html">Carta</a> * jogo_topo_descarte </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structJogo.html">Jogo</a> *</td>          <td class="paramname"><span class="paramname"><em>j</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Consulta a carta do topo do descarte. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">j</td><td><a class="el" href="structJogo.html">Jogo</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>A carta ou NULL se não for possível retornar uma carta. </dd></dl>
+
+</div>
+</div>
+<a id="aa14238c9fb7d7410202aaa9c6e6d1a56" name="aa14238c9fb7d7410202aaa9c6e6d1a56"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa14238c9fb7d7410202aaa9c6e6d1a56">&#9670;&#160;</a></span>jogo_topo_fundacao()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structCarta.html">Carta</a> * jogo_topo_fundacao </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structJogo.html">Jogo</a> *</td>          <td class="paramname"><span class="paramname"><em>j</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="cartas_8h.html#a416cd68416a50534b9482b823c2a1306">Naipe</a></td>          <td class="paramname"><span class="paramname"><em>naipe</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Consulta a carta do topo da fundação de um naipe. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">j</td><td><a class="el" href="structJogo.html">Jogo</a>. </td></tr>
+    <tr><td class="paramname">naipe</td><td><a class="el" href="cartas_8h.html#a416cd68416a50534b9482b823c2a1306" title="Naipes do baralho.">Naipe</a> da fundação. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>A carta ou NULL se não for possível retornar uma carta. </dd></dl>
+
+</div>
+</div>
+<a id="ac58d27d2f044ccef47908da97fc82da4" name="ac58d27d2f044ccef47908da97fc82da4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac58d27d2f044ccef47908da97fc82da4">&#9670;&#160;</a></span>jogo_venceu()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int jogo_venceu </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structJogo.html">Jogo</a> *</td>          <td class="paramname"><span class="paramname"><em>j</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Informa se a partida foi vencida, ou seja, as quatro fundações completas. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">j</td><td><a class="el" href="structJogo.html">Jogo</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>1 se venceu, 0 caso contrário </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><a href="jogo_8h.html">jogo.h</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

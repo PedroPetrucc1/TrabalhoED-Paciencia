@@ -1,0 +1,10 @@
+PROJECT_NAME           = "Paciencia"
+INPUT                  = src README.md
+FILE_PATTERNS          = *.h *.c *.md
+RECURSIVE              = YES
+OUTPUT_DIRECTORY       = docs
+OPTIMIZE_OUTPUT_FOR_C  = YES
+USE_MDFILE_AS_MAINPAGE = README.md
+EXTRACT_ALL            = NO
+GENERATE_LATEX         = NO
+OUTPUT_LANGUAGE = Brazilian

@@ -1,0 +1,154 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Paciencia: Paciência (Klondike) em C</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Paciencia
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('index.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Paciência (Klondike) em C </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="md_README"></a></p>
+<p>Projeto de Estruturas de Dados: um jogo de paciência no terminal que usa duas estruturas, uma pilha e uma lista circular duplamente encadeada com sentinela.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+Integrantes</h1>
+<p>Alysson Artur Bezerra de Melo - RA: 859620\ Arthur Secario Lages - RA: 832270\ Eric Yamaguti Teranisi - RA: 858907\ Pedro Petrucci Ferreira - RA: 859615</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+Como compilar e executar</h1>
+<p>Requisitos: <span class="tt">gcc</span> e <span class="tt">make</span>. </p><pre class="fragment">make            # compila o jogo
+./paciencia     # joga
+make test       # compila e roda os testes
+make clean      # apaga objetos e executáveis
+</pre><h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+Como jogar</h1>
+<p>O objetivo é levar as 52 cartas para as quatro fundações, de Ás a Rei, por naipe. São 7 colunas com cada coluna contendo de 1 a 7 cartas sendo apenas a primeira virada para cima, assim que a carta é movida do monte a carta oculta é exibida. Um movimento válido é mover uma carta para cima da outra, contanto que elas sejam de corem diferentes e a carta movida seja exatamente uma anterior, caso a coluna esteja vazia só poderá ser ocupado por um rei (K). Há um monte inicialmente com 24 cartas que podem ser viradas para cima uma por uma, indo para o monte de descarte. A carta de cima do monte de descarte pode ser usada no tabuleiro ou pode ir direto para a fundação. Quando o monte acabar, se houver carta no descarte, o descarte vira o novo monte preservando a sua ordem original.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+Como utilizar a aplicação</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Comando  </th><th class="markdownTableHeadNone">Ação  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">c</span>  </td><td class="markdownTableBodyNone">compra uma carta do monte  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">d N</span>  </td><td class="markdownTableBodyNone">descarte -&gt; coluna N  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">f</span>  </td><td class="markdownTableBodyNone">descarte -&gt; fundação  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">u N</span>  </td><td class="markdownTableBodyNone">coluna N -&gt; fundação  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">m O D Q</span>  </td><td class="markdownTableBodyNone">move Q cartas da coluna O para a coluna D  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">q</span>  </td><td class="markdownTableBodyNone">sair  </td></tr>
+</table>
+<p>C representa o naipe Copas\ O representa o naipe Ouros\ E representa o naipe Espadas\ P representa o naipe Paus</p>
+<p>C e O são vermelhos e E e P sao pretos</p>
+<p><a class="el" href="structCarta.html">Carta</a> virada para baixo é representado por '[?]'</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+Documentação do projeto</h1>
+<ul>
+<li><span class="tt">src/cartas</span>: tipo <a class="el" href="structCarta.html">Carta</a> (opaco), regras de empilhamento e texto.</li>
+<li><span class="tt">src/pilha</span>: pilha em vetor dinâmico, cresce dobrando a capacidade.</li>
+<li><span class="tt">src/lista</span>: lista circular, dupla, com sentinela.</li>
+<li><span class="tt">src/jogo</span>: estado e regras da partida.</li>
+<li><span class="tt">src/main.c</span>: interface de terminal, usa só a API pública.</li>
+<li><span class="tt">testes/</span>: programa de teste de cada módulo.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+Histórico de desenvolvimento</h1>
+<p>Registrado nos commits deste repositório. </p>
+</div></div><!-- PageDoc -->
+<a href="doxygen_crawl.html"></a>
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>
